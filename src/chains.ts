@@ -24,6 +24,8 @@ export interface ChainAdapter {
   rpcUrl: string;
   explorerUrl: string;
   nativeCurrency: { name: string; symbol: string; decimals: 18 };
+  /** Deployed ownerless CollectionFactory on this testnet, or null. */
+  factoryAddress: `0x${string}` | null;
   marketplace: {
     /** Seaport 1.6 canonical cross-chain address (verified, see above). */
     seaport16: `0x${string}`;
@@ -45,6 +47,7 @@ export const baseSepolia: ChainAdapter = {
   rpcUrl: "https://sepolia.base.org",
   explorerUrl: "https://sepolia.basescan.org",
   nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  factoryAddress: null, // not deployed yet: deployer wallet unfunded
   marketplace: {
     seaport16: SEAPORT_1_6_ADDRESS,
     reservoirApiBaseUrl: "https://api-base-sepolia.reservoir.tools",
@@ -58,6 +61,8 @@ export const avalancheFuji: ChainAdapter = {
   rpcUrl: "https://api.avax-test.network/ext/bc/C/rpc",
   explorerUrl: "https://explorer-test.avax.network/c-chain",
   nativeCurrency: { name: "Avalanche", symbol: "AVAX", decimals: 18 },
+  // Deployed 2026-12-17, source-verified on Snowtrace.
+  factoryAddress: "0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B",
   marketplace: {
     seaport16: SEAPORT_1_6_ADDRESS,
     // PLACEHOLDER: Reservoir's supported-chains docs list Avalanche

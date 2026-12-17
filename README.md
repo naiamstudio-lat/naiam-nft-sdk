@@ -7,10 +7,10 @@ mints their own artworks, and receives marketplace creator earnings
 (ERC-2981) through an immutable royalty splitter — with no admin key,
 pause switch, upgrade path, or custody anywhere in the system.
 
-> **Status: local / testnet stage.** This repository has not been deployed
-> to any mainnet. Contracts are unaudited. Chain adapters target the Base
-> Sepolia and Avalanche Fuji testnets; deployment scripts are guarded and
-> have only been exercised as local simulations.
+> **Status: testnet stage.** This repository has not been deployed to any
+> mainnet. Contracts are unaudited. The ownerless factory is live and
+> source-verified on Avalanche Fuji (see Testnet deployments below);
+> Base Sepolia deployment is pending testnet funding.
 
 ## Why this design
 
@@ -69,7 +69,8 @@ contracts/            Solidity sources (ArtistCollection, RoyaltySplitter,
                       CollectionFactory, test-only MockERC20)
 src/chains.ts         Base Sepolia / Avalanche Fuji adapters + recommended
                       royalty parameters (6% artist + 1% platform)
-scripts/              deploy-local.ts (simulation), deploy-testnet.ts (guarded)
+scripts/              deploy-local.ts (simulation), deploy-testnet.ts (guarded),
+                      testnet-smoke.ts (create + mint + royalty check)
 test/                 Hardhat test suite
 docs/                 ARCHITECTURE.md, CHAINS.md, METADATA.md
 examples/             Example token metadata JSON
@@ -92,7 +93,32 @@ owner/pause/upgrade/setter functions; parameters unchanged across mints
 and transfers), metadata/hash records, transfers and approvals, factory
 privilege separation, and the chain-adapter constants.
 
-## Testnet deployment (not yet performed)
+## Testnet deployments
+
+### Avalanche Fuji C-Chain (43113) — live, source-verified
+
+Deployed 2026-12-17. All three contracts are source-verified on
+Snowtrace:
+
+| Contract | Address |
+| --- | --- |
+| CollectionFactory | [`0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B`](https://testnet.snowtrace.io/address/0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B#code) |
+| ArtistCollection (throwaway smoke test) | [`0xCA2b1E9463742A161A8086BFb52B3773be9dA0e9`](https://testnet.snowtrace.io/address/0xCA2b1E9463742A161A8086BFb52B3773be9dA0e9#code) |
+| RoyaltySplitter (6:1) | [`0x12Ce5701294240926d8aAe9D751f80cc5F25DC84`](https://testnet.snowtrace.io/address/0x12Ce5701294240926d8aAe9D751f80cc5F25DC84#code) |
+
+Smoke test (`scripts/testnet-smoke.ts`): collection created via the
+factory at 700 bps with 6:1 weights
+([tx](https://testnet.snowtrace.io/tx/0x38e52980ed42fb5bcdd940b6b5c6cee19268e2741c9375a31ab21f829f2bac10)),
+one test artwork minted
+([tx](https://testnet.snowtrace.io/tx/0x40e94ede9b5bdeb8650df81e3230bd8fd06e575c94d7c418664d75b75b5c824b)),
+and `royaltyInfo(1, 1 AVAX)` returned the splitter with exactly
+0.07 AVAX. The smoke collection's platform recipient is a throwaway
+test address; it holds no value and no sale was made against it.
+
+### Base Sepolia (84532) — pending
+
+Not deployed yet: the testnet deployer wallet holds 0 Base Sepolia ETH.
+Deployment is one guarded command once funded (see below).
 
 `scripts/deploy-testnet.ts` deploys only the ownerless factory and
 refuses to run unless the network is Base Sepolia (84532) or Avalanche

@@ -27,6 +27,25 @@ const config: HardhatUserConfig = {
       accounts: deployerKey ? [deployerKey] : [],
     },
   },
+  etherscan: {
+    // Snowtrace (Routescan) needs no API key for verification; a
+    // placeholder satisfies the plugin. Base Sepolia uses Basescan and
+    // requires a real key via BASESCAN_API_KEY when verifying there.
+    apiKey: {
+      avalancheFuji: "snowtrace-no-key-required",
+      baseSepolia: process.env.BASESCAN_API_KEY ?? "",
+    },
+    customChains: [
+      {
+        network: "avalancheFuji",
+        chainId: TESTNETS.avalancheFuji.chainId,
+        urls: {
+          apiURL: "https://api-testnet.snowtrace.io/api",
+          browserURL: "https://testnet.snowtrace.io",
+        },
+      },
+    ],
+  },
 };
 
 export default config;
