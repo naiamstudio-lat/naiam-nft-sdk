@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0"
+  },
+  "description": "Non-custodial ERC-721 + ERC-2981 artist collection SDK for Vanguardiart (local / testnet stage).",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "hardhat": "^2.22.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "main": "src/index.ts",
+  "name": "@vanguardiart/nft-sdk",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:avalanche-fuji": "hardhat run scripts/deploy-testnet.ts --network avalancheFuji",
+    "deploy:base-sepolia": "hardhat run scripts/deploy-testnet.ts --network baseSepolia",
+    "deploy:local": "hardhat run scripts/deploy-local.ts --network hardhat",
+    "test": "hardhat test",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naiamstudio-lat/naiam-nft-sdk.git"
+  },
+  "homepage": "https://github.com/naiamstudio-lat/naiam-nft-sdk"
+}
