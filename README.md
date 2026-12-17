@@ -9,8 +9,8 @@ pause switch, upgrade path, or custody anywhere in the system.
 
 > **Status: testnet stage.** This repository has not been deployed to any
 > mainnet. Contracts are unaudited. The ownerless factory is live and
-> source-verified on Avalanche Fuji (see Testnet deployments below);
-> Base Sepolia deployment is pending testnet funding.
+> source-verified on Avalanche Fuji and Base Sepolia (see Testnet
+> deployments below).
 
 ## Why this design
 
@@ -115,10 +115,25 @@ and `royaltyInfo(1, 1 AVAX)` returned the splitter with exactly
 0.07 AVAX. The smoke collection's platform recipient is a throwaway
 test address; it holds no value and no sale was made against it.
 
-### Base Sepolia (84532) — pending
+### Base Sepolia (84532) — live, source-verified
 
-Not deployed yet: the testnet deployer wallet holds 0 Base Sepolia ETH.
-Deployment is one guarded command once funded (see below).
+Deployed 2026-12-17. All three contracts are source-verified on
+Blockscout (same addresses as Fuji: same deployer, same nonces):
+
+| Contract | Address |
+| --- | --- |
+| CollectionFactory | [`0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B`](https://base-sepolia.blockscout.com/address/0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B?tab=contract) |
+| ArtistCollection (throwaway smoke test) | [`0xCA2b1E9463742A161A8086BFb52B3773be9dA0e9`](https://base-sepolia.blockscout.com/address/0xCA2b1E9463742A161A8086BFb52B3773be9dA0e9?tab=contract) |
+| RoyaltySplitter (6:1) | [`0x12Ce5701294240926d8aAe9D751f80cc5F25DC84`](https://base-sepolia.blockscout.com/address/0x12Ce5701294240926d8aAe9D751f80cc5F25DC84?tab=contract) |
+
+Smoke test (`scripts/testnet-smoke.ts`): collection created via the
+factory at 700 bps with 6:1 weights
+([tx](https://base-sepolia.blockscout.com/tx/0x5303353dd98639ae76a82073b9247065d5464c5552818976cd21d6d3ad7eec88)),
+one test artwork minted
+([tx](https://base-sepolia.blockscout.com/tx/0xaea5a70f8da36b06bc840d0cfb2ca65be70d477ed13af792ab4941cd11045dde)),
+and `royaltyInfo(1, 1 ETH)` returned the splitter with exactly
+0.07 ETH. The smoke collection's platform recipient is a throwaway
+test address; it holds no value and no sale was made against it.
 
 `scripts/deploy-testnet.ts` deploys only the ownerless factory and
 refuses to run unless the network is Base Sepolia (84532) or Avalanche

@@ -47,7 +47,9 @@ export const baseSepolia: ChainAdapter = {
   rpcUrl: "https://sepolia.base.org",
   explorerUrl: "https://sepolia.basescan.org",
   nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-  factoryAddress: null, // not deployed yet: deployer wallet unfunded
+  // Deployed 2026-12-17, source-verified on Blockscout (same address as
+  // Fuji: same deployer, same nonce).
+  factoryAddress: "0xc0a619F595D0F7b45AE66e208Af18DAE6790Ea1B",
   marketplace: {
     seaport16: SEAPORT_1_6_ADDRESS,
     reservoirApiBaseUrl: "https://api-base-sepolia.reservoir.tools",
